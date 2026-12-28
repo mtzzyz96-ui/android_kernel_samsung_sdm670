@@ -704,7 +704,7 @@ static inline void ptep_set_wrprotect(struct mm_struct *mm, unsigned long addres
 	"	stxr	%w1, %0, %2\n"
 	"	cbnz	%w1, 1b\n"
 	: "=&r" (pteval), "=&r" (tmp), "+Q" (pte_val(*ptep))
-	: "r" (PTE_DIRTY|PTE_RDONLY), "L" (PTE_RDONLY), "L" (~PTE_WRITE)
+	: "r" (PTE_DIRTY|PTE_RDONLY), "r" (PTE_RDONLY), "L" (~PTE_WRITE)
 	: "cc");
 }
 
